@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberfall Duels — a card game of four suits</title>
+<meta name="description" content="Emberfall Duels: an original card battler. Build a board from four suits — Ember, Tide, Thorn and Shade — and out-duel Bram, Sister Vey and Kael Thornveil.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90' fill='%23ffb14d'%3E◆%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<main id="table" hidden>
+  <header id="topbar">
+    <div id="foe-hero"></div>
+    <div id="foe-hand" aria-label="Opponent hand"></div>
+    <div id="top-actions">
+      <button id="btn-help" type="button" title="How to play (H)">? Rules</button>
+      <button id="btn-mute" type="button" title="Sound on/off (M)">♪ Sound</button>
+      <button id="btn-concede" type="button" title="Concede this duel">⚑ Concede</button>
+    </div>
+  </header>
+
+  <section id="foe-board" class="board" aria-label="Opponent board"></section>
+
+  <div id="midline">
+    <div id="turn-banner">Your turn</div>
+    <div id="toast" role="status"></div>
+    <button id="btn-end" type="button">End turn ⏎</button>
+  </div>
+
+  <section id="my-board" class="board" aria-label="Your board"></section>
+
+  <footer id="bottombar">
+    <div id="my-hero"></div>
+    <div id="my-hand" aria-label="Your hand"></div>
+    <aside id="log" aria-label="Duel log"></aside>
+  </footer>
+  <div id="hintbar"></div>
+</main>
+
+<section id="title-screen">
+  <div class="title-inner">
+    <div class="title-suits" aria-hidden="true"><span class="s-ember">◆</span><span class="s-tide">≈</span><span class="s-thorn">❧</span><span class="s-shade">☾</span></div>
+    <h1>Emberfall <span>Duels</span></h1>
+    <p class="tagline">A card game of four suits. Spend ember, raise a board,<br>
+    and bring the rival duellist's heart to zero — before they do yours.</p>
+
+    <h2>Choose your opponent</h2>
+    <div id="opponents"></div>
+
+    <h2>Difficulty</h2>
+    <div id="difficulties"></div>
+
+    <button id="btn-start" type="button">Begin the duel ◆</button>
+    <button id="btn-rules" type="button" class="ghost">How to play</button>
+    <p class="title-foot">Mouse or keyboard: ←/→ choose a card · Enter play / attack · E end turn · H rules · M mute.
+    Progress is saved in your browser. No network, no assets — every card is drawn in code.</p>
+  </div>
+</section>
+
+<section id="end-screen" hidden>
+  <div class="end-inner">
+    <div id="end-glyph" aria-hidden="true">✦</div>
+    <h1 id="end-title">Victory</h1>
+    <p id="end-text"></p>
+    <div id="end-stats"></div>
+    <div class="end-buttons">
+      <button id="btn-rematch" type="button">Rematch</button>
+      <button id="btn-next" type="button">Next opponent →</button>
+      <button id="btn-menu" type="button" class="ghost">Title screen</button>
+    </div>
+  </div>
+</section>
+
+<section id="help" hidden>
+  <div class="help-inner">
+    <h1>How to play</h1>
+    <p><strong>Goal.</strong> Reduce the rival hero's ♥ health to zero. Yours starts at 30.
+    Run out of deck and fatigue bites harder every draw — so don't stall forever.</p>
+    <p><strong>Ember ◆</strong> is your energy. You gain one more each turn (up to 10) and it
+    refills fully. Click a glowing card in hand to play it; cards with an
+    <em>Arrival</em> effect or a spell that needs a target then ask you to click one —
+    Esc cancels.</p>
+    <p><strong>Attacking.</strong> A unit can attack from the turn after it arrives
+    (Swift units attack at once). Click a ready unit — it glows gold — then click an
+    enemy unit or the enemy hero. Units deal their ⚔ attack to each other simultaneously.</p>
+    <div class="kw-grid">
+      <div><b>Guard</b> enemies must attack this unit first.</div>
+      <div><b>Swift</b> may attack the turn it arrives.</div>
+      <div><b>Ward ◎</b> shrugs off the first damage it takes.</div>
+      <div><b>Venom</b> destroys any unit it damages.</div>
+      <div><b>Drain</b> damage it deals heals your hero.</div>
+      <div><b>Thorns</b> deals 1 back to its attacker.</div>
+    </div>
+    <p><strong>The four suits.</strong> <span class="s-ember">◆ Ember</span> burns and rushes ·
+    <span class="s-tide">≈ Tide</span> draws, heals and wards ·
+    <span class="s-thorn">❧ Thorn</span> grows huge Guarded bodies ·
+    <span class="s-shade">☾ Shade</span> poisons, drains and strikes from the veil.
+    Your 30-card deck mixes all four — each hand is a small argument about which plan to follow.</p>
+    <p><strong>The ladder.</strong> Beat Bram to unlock Sister Vey, beat her to face
+    Kael Thornveil. The AI reads trades, plays around Guard, removes your threats and
+    hunts lethal — on Archmage it barely blunders and starts with +2 health.</p>
+    <p class="keys">Keys: ←/→ or 1–9 choose · Enter confirm · E end turn · Esc cancel · H rules · M mute</p>
+    <button id="btn-help-close" type="button">Back to the duel</button>
+  </div>
+</section>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
